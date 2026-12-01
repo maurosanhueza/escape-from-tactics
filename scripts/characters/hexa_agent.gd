@@ -20,14 +20,14 @@ func _move() -> void:
 	if isMoving:
 		return
 
-	# Posición del mouse: global -> local del TileMap -> celda
+	# Obtener celda de destino
 	var mouseLocalPosition = tileMap.to_local(get_global_mouse_position())
 	var targetTilePosition = tileMap.local_to_map(mouseLocalPosition)
 
 	if not _has_tile(targetTilePosition):
 		return
 
-	# Posición del jugador: global -> local del TileMap -> celda
+	# Obtener celda de origen
 	var playerLocalPosition = tileMap.to_local(get_parent().global_position)
 	var startTilePosition = tileMap.local_to_map(playerLocalPosition - offSet)
 
@@ -42,26 +42,35 @@ func _move() -> void:
 	isMoving = true
 
 	var currentTilePosition = startTilePosition
+	var stopAnimation = "idle"
 
 	for movement in movementArray:
 		var previousTilePosition = currentTilePosition
 		currentTilePosition += movement
 
-		# Determinar dirección visual
+		# Calcular dirección real en píxeles
 		var previousPosition = tileMap.map_to_local(previousTilePosition)
 		var nextPosition = tileMap.map_to_local(currentTilePosition)
 		var direction = nextPosition - previousPosition
 
-		if abs(direction.x) > abs(direction.y):
-			if direction.x > 0:
-				animatedSprite.play("right")
-			else:
-				animatedSprite.play("left")
-		elif direction.y < 0:
-			animatedSprite.play("back")
-		else:
-			animatedSprite.play("idle")
+		# Prioridad horizontal para movimientos diagonales
+		if direction.x > 0:
+			animatedSprite.play("right_run")
+			stopAnimation = "right"
 
+		elif direction.x < 0:
+			animatedSprite.play("left_run")
+			stopAnimation = "left"
+
+		elif direction.y < 0:
+			animatedSprite.play("up_run")
+			stopAnimation = "back"
+
+		else:
+			animatedSprite.play("down_run")
+			stopAnimation = "idle"
+
+		# Mover personaje
 		var targetLocalPosition = nextPosition + offSet
 		var targetGlobalPosition = tileMap.to_global(targetLocalPosition)
 
@@ -75,10 +84,10 @@ func _move() -> void:
 
 		await tween.finished
 
-	animatedSprite.play("idle")
+	# Conservar orientación al detenerse
+	animatedSprite.play(stopAnimation)
 
 	isMoving = false
-
 
 
 func _get_route(startPosition: Vector2i, targetPosition: Vector2i) -> Array:
