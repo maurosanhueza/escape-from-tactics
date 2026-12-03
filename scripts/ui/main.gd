@@ -3,8 +3,7 @@ extends Node2D
 
 @onready var game_menu = $GameMenu
 @onready var player = $Player
-@onready var health_hud = $HealthHUD
-
+@onready var health_hud = $HealthHud
 
 func _ready() -> void:
 	game_menu.start_requested.connect(_on_start_requested)

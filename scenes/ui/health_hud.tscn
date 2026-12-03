@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://dot0pu7gmi018"]
 
+[ext_resource type="Script" uid="uid://bj6youccgh8dp" path="res://scripts/ui/health_hud.gd" id="1_52hyx"]
+
 [node name="HealthHud" type="CanvasLayer" unique_id=697289828]
+script = ExtResource("1_52hyx")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1682418912]
 anchors_preset = 1
