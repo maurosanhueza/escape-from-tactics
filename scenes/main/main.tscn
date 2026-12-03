@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cjpfsj8iqvjf" path="res://scripts/ui/main.gd" id="1_l3cfh"]
 [ext_resource type="PackedScene" uid="uid://dmq36evnfcnjt" path="res://scenes/characters/Player.tscn" id="2_iuonh"]
 [ext_resource type="PackedScene" uid="uid://bathoua4mh8pn" path="res://scenes/ui/game_menu.tscn" id="3_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://dot0pu7gmi018" path="res://scenes/ui/health_hud.tscn" id="5_6q06x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iuonh"]
 texture = ExtResource("1_hyk8p")
@@ -77,5 +78,7 @@ animation = &"back"
 [node name="hexa_agent" parent="Player" index="2" unique_id=1704653390 node_paths=PackedStringArray("tileMap", "obstacles")]
 tileMap = NodePath("../../TileMapLayer")
 obstacles = NodePath("../../Obstacles")
+
+[node name="HealthHud" parent="." unique_id=697289828 instance=ExtResource("5_6q06x")]
 
 [editable path="Player"]

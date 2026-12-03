@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dmq36evnfcnjt"]
 
+[ext_resource type="Script" uid="uid://cn27tqrbqajix" path="res://scripts/characters/player.gd" id="1_7wym0"]
 [ext_resource type="Texture2D" uid="uid://dde8myemwldob" path="res://assets/characters/lpc_male_animations_2026-11-24T00-28-28/standard/idle.png" id="1_pq8s5"]
 [ext_resource type="Texture2D" uid="uid://bc2jluaqswkw1" path="res://assets/characters/lpc_male_animations_2026-11-24T00-28-28/standard/run.png" id="2_7n8ao"]
 [ext_resource type="Script" uid="uid://b51e4jdfboc01" path="res://scripts/characters/hexa_agent.gd" id="2_gin2a"]
@@ -216,6 +217,7 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=280255136]
+script = ExtResource("1_7wym0")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1490662256]
 

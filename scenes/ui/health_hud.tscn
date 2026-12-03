@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dot0pu7gmi018"]
+
+[node name="HealthHud" type="CanvasLayer" unique_id=697289828]
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1682418912]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 54.0
+grow_horizontal = 0
+offset_transform_enabled = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1880293896]
+layout_mode = 2
+
+[node name="HealthLabel" type="Label" parent="PanelContainer/VBoxContainer" unique_id=330584963]
+layout_mode = 2
+text = "VIDA 100 / 100"
+horizontal_alignment = 1
+
+[node name="HealthBar" type="ProgressBar" parent="PanelContainer/VBoxContainer" unique_id=822810115]
+custom_minimum_size = Vector2(220, 20)
+layout_mode = 2
+value = 100.0
