@@ -94,21 +94,29 @@ func _get_route(startPosition: Vector2i, targetPosition: Vector2i) -> Array:
 	var queue: Array[Vector2i] = [startPosition]
 	var visited = {startPosition: true}
 	var cameFrom = {}
+	var directions = [
+		Vector2i.LEFT,
+		Vector2i.RIGHT,
+		Vector2i.UP,
+		Vector2i.DOWN
+	]
 
-	var queueIndex = 0
-	var found = false
+	var index = 0
 
-	# Buscar la ruta más corta
-	while queueIndex < queue.size():
-		var current = queue[queueIndex]
-		queueIndex += 1
+	while index < queue.size():
+		var current = queue[index]
+		index += 1
 
 		if current == targetPosition:
-			found = true
-			break
+			var path: Array[Vector2i] = []
+			while current != startPosition:
+				path.push_front(current - cameFrom[current])
+				current = cameFrom[current]
+			return path
 
-		# Obtener los vecinos hexagonales reales del TileSet
-		for neighbor in tileMap.get_surrounding_cells(current):
+		for direction in directions:
+			var neighbor = current + direction
+
 			if visited.has(neighbor):
 				continue
 
@@ -119,20 +127,7 @@ func _get_route(startPosition: Vector2i, targetPosition: Vector2i) -> Array:
 			cameFrom[neighbor] = current
 			queue.append(neighbor)
 
-	if not found:
-		print("No existe una ruta hasta: ", targetPosition)
-		return []
-
-	# Reconstruir la ruta desde el destino al origen
-	var path: Array[Vector2i] = []
-	var current = targetPosition
-
-	while current != startPosition:
-		path.push_front(current - cameFrom[current])
-		current = cameFrom[current]
-
-	return path
-
+	return []
 
 func snap(vector: Vector2i) -> Vector2i:
 	return Vector2i(
