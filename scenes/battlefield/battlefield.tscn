@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bfp5obujpng1k"]
+
+[ext_resource type="Script" uid="uid://lbbc0mnmhdn8" path="res://scripts/battlefield/battlefield.gd" id="1_b72ds"]
+
+[node name="Battlefield" type="Node2D" unique_id=22403567]
+script = ExtResource("1_b72ds")
