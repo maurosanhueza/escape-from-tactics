@@ -1,11 +1,11 @@
 
-extends "res://scripts/characters"
+extends Node2D
 
 # ==================================================
 # IDENTIDAD DEL PERSONAJE
 # ==================================================
 
-# Identificador único de cada instancia.
+# Identificador único de cada personaje.
 var character_id: String = ""
 
 # Tipo de personaje: player, enemy, ally o npc.
@@ -19,7 +19,7 @@ var character_type: String = "undefined"
 # Posición lógica dentro del tablero.
 var grid_position: Vector2i = Vector2i.ZERO
 
-# Estado de vida del personaje.
+# Indica si el personaje está vivo.
 var is_alive: bool = true
 
 
@@ -30,7 +30,7 @@ var is_alive: bool = true
 # Radio del marcador temporal.
 const CHARACTER_RADIUS: float = 12.0
 
-# Color predeterminado.
+# Color predeterminado del personaje.
 var character_color: Color = Color("#e6b84a")
 
 
@@ -38,8 +38,7 @@ var character_color: Color = Color("#e6b84a")
 # POSICIONAMIENTO
 # ==================================================
 
-# Actualiza las coordenadas lógicas y visuales.
-# La posición visual la proporciona el sistema que administra el tablero.
+# Actualiza la posición lógica y visual.
 func set_grid_position(
 	cell: Vector2i,
 	screen_position: Vector2
@@ -47,7 +46,6 @@ func set_grid_position(
 
 	grid_position = cell
 	position = screen_position
-
 	queue_redraw()
 
 
@@ -74,7 +72,7 @@ func _draw() -> void:
 		character_color
 	)
 
-	# Dibuja el contorno.
+	# Dibuja el contorno del personaje.
 	draw_arc(
 		Vector2.ZERO,
 		CHARACTER_RADIUS,

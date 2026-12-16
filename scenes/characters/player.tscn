@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dmq36evnfcnjt"]
 
-[ext_resource type="Script" uid="uid://dpijsl4fjrcl" path="res://scripts/characters/player.gd" id="1_rp718"]
+[ext_resource type="PackedScene" uid="uid://bglur2o4oyws8" path="res://scenes/characters/base_character.tscn" id="1_rp718"]
+[ext_resource type="Script" uid="uid://dpijsl4fjrcl" path="res://scripts/characters/player.gd" id="2_yewv4"]
 
-[node name="Player" type="Node2D" unique_id=1781844344]
-script = ExtResource("1_rp718")
+[node name="Player" unique_id=1579750604 instance=ExtResource("1_rp718")]
+script = ExtResource("2_yewv4")
