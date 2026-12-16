@@ -1,3 +1,10 @@
 [gd_scene format=3 uid="uid://dp475318vbao8"]
 
+[ext_resource type="PackedScene" uid="uid://bfp5obujpng1k" path="res://scenes/battlefield/battlefield.tscn" id="1_iuonh"]
+[ext_resource type="PackedScene" uid="uid://dmq36evnfcnjt" path="res://scenes/characters/player.tscn" id="2_k2fmo"]
+
 [node name="Main" type="Node2D" unique_id=714969730]
+
+[node name="Battlefield" parent="." unique_id=22403567 instance=ExtResource("1_iuonh")]
+
+[node name="Player" parent="." unique_id=1579750604 instance=ExtResource("2_k2fmo")]
