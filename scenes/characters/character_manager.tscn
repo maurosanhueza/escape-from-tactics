@@ -1,3 +1,6 @@
 [gd_scene format=3 uid="uid://budulvxsxviim"]
 
-[node name="CharacterManager" type="Node2D" unique_id=511093457]
+[ext_resource type="Script" uid="uid://duairnbge5cqf" path="res://scripts/characters/character_manager.gd" id="1_m1d8m"]
+
+[node name="CharacterManager" type="Node" unique_id=557187616]
+script = ExtResource("1_m1d8m")
