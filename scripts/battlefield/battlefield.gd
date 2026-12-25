@@ -60,10 +60,10 @@ func cell_to_screen(cell: Vector2i) -> Vector2:
 
 
 # Convierte una posición visual en coordenadas lógicas.
-func screen_to_cell(position: Vector2) -> Vector2i:
+func screen_to_cell(screen_position: Vector2) -> Vector2i:
 
 	var origin: Vector2 = _get_board_origin()
-	var relative_position: Vector2 = position - origin
+	var relative_position: Vector2 = screen_position - origin
 
 	# Deshacemos la proyección isométrica.
 	var a: float = relative_position.x / 32.0
@@ -92,13 +92,13 @@ func is_inside_board(cell: Vector2i) -> bool:
 
 
 # Comprueba si una posición está dentro del rombo.
-func is_inside_diamond(position: Vector2, cell: Vector2i) -> bool:
+func is_inside_diamond(click_position: Vector2, cell: Vector2i) -> bool:
 
 	# Obtenemos el centro visual de la casilla.
 	var center: Vector2 = cell_to_screen(cell)
 
 	# Calculamos la distancia entre el clic y el centro.
-	var difference: Vector2 = position - center
+	var difference: Vector2 = click_position - center
 
 	# Normalizamos las distancias respecto al tamaño del rombo.
 	var horizontal_distance: float = abs(difference.x) / (TILE_WIDTH / 2.0)
@@ -106,7 +106,6 @@ func is_inside_diamond(position: Vector2, cell: Vector2i) -> bool:
 
 	# Un punto pertenece al rombo si la suma es menor o igual a uno.
 	return horizontal_distance + vertical_distance <= 1.0
-
 
 # --------------------------------------------------
 # SELECCIÓN DE CASILLAS
