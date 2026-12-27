@@ -8,6 +8,8 @@ extends Node2D
 
 @onready var player: Node2D = $Player
 @onready var character_manager: Node = $CharacterManager
+# Referencia al tablero.
+@onready var battlefield: Node2D = $Battlefield
 
 
 # ==================================================
@@ -17,17 +19,32 @@ extends Node2D
 
 func _ready() -> void:
 
+	# Define la casilla inicial del jugador.
+	var starting_cell: Vector2i = Vector2i(0, 0)
+
 	# Registra al jugador.
 	character_manager.call("register_character", player)
 
-	# Recupera al jugador mediante su identificador.
+	# Convierte la casilla lógica en posición visual.
+	var screen_position: Vector2 = battlefield.call(
+		"cell_to_screen",
+		starting_cell
+	)
+
+	# Actualiza la posición lógica y visual del jugador.
+	player.call(
+		"set_grid_position",
+		starting_cell,
+		screen_position
+	)
+
+	# Comprueba el registro.
 	var registered_player: Node2D = character_manager.call(
 		"get_character",
 		"player_01"
 	)
 
-	# Comprueba que sea exactamente la misma instancia.
 	if registered_player == player:
-		print("Validación correcta: jugador recuperado.")
+		print("Jugador registrado y posicionado correctamente.")
 	else:
-		push_error("No se pudo recuperar al jugador.")
+		push_error("Error al recuperar al jugador.")
