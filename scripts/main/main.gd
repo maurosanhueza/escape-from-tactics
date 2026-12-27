@@ -21,6 +21,7 @@ func _ready() -> void:
 
 	# Comprueba que el administrador tenga la operación necesaria.
 	if not character_manager.has_method("register_character"):
+		print("Personajes registrados: ", character_manager.call("get_all_characters").size())
 		push_error("CharacterManager no implementa register_character().")
 		return
 
