@@ -56,3 +56,25 @@ func _ready() -> void:
 func _on_cell_selected(cell: Vector2i) -> void:
 
 	print("Casilla seleccionada: ", cell)
+
+	# Obtiene la posición lógica actual del jugador.
+	var start_cell: Vector2i = player.get("grid_position")
+
+	# Obtiene el alcance configurado en el Inspector.
+	var max_steps: int = player.get("movement_range")
+
+	# Calcula la ruta más corta hasta el destino.
+	var path: Array = battlefield.call(
+		"find_path",
+		start_cell,
+		cell,
+		max_steps
+	)
+
+	# Informa el resultado de la búsqueda.
+	if path.is_empty():
+		print("No existe una ruta válida hasta: ", cell)
+	else:
+		print("Ruta encontrada: ", path)
+		print("Casillas a recorrer: ", path.size())
+		print("Alcance disponible: ", max_steps)
