@@ -22,6 +22,8 @@ const SELECTED_COLOR := Color("#ffcc33")
 # (-1, -1) significa que todavía no hay selección.
 var selected_cell: Vector2i = Vector2i(-1, -1)
 
+# Notifica a otros componentes cuando se selecciona una casilla.
+signal cell_selected(cell: Vector2i)
 
 # --------------------------------------------------
 # CONVERSIÓN DE COORDENADAS
@@ -129,6 +131,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 				# Guardamos la casilla seleccionada.
 				selected_cell = cell
+				
+				# Notifica la selección al componente coordinador.
+				cell_selected.emit(selected_cell)
 
 				# Solicitamos actualizar el dibujo.
 				queue_redraw()
