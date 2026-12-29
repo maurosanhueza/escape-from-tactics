@@ -24,6 +24,16 @@ var is_alive: bool = true
 
 
 # ==================================================
+# ATRIBUTOS DE MOVIMIENTO
+# ==================================================
+
+# Cantidad máxima de casillas que puede recorrer
+# el personaje durante un movimiento.
+@export_range(1, 20, 1)
+var movement_range: int = 3
+
+
+# ==================================================
 # REPRESENTACIÓN VISUAL
 # ==================================================
 
