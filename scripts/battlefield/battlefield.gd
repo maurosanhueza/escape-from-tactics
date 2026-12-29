@@ -190,3 +190,79 @@ func _draw() -> void:
 					SELECTED_COLOR,
 					3.0
 				)
+# Calcula la ruta más corta entre dos casillas.
+# Devuelve las casillas que debe recorrer, sin incluir el origen.
+func find_path(
+	start_cell: Vector2i,
+	target_cell: Vector2i,
+	max_steps: int
+) -> Array[Vector2i]:
+
+	var path: Array[Vector2i] = []
+
+	# Validamos origen y destino.
+	if not is_inside_board(start_cell):
+		return path
+
+	if not is_inside_board(target_cell):
+		return path
+
+	if start_cell == target_cell:
+		return path
+
+	# Direcciones permitidas: cuatro movimientos ortogonales.
+	var directions: Array[Vector2i] = [
+		Vector2i(1, 0),
+		Vector2i(-1, 0),
+		Vector2i(0, 1),
+		Vector2i(0, -1)
+	]
+
+	# Estructuras utilizadas por BFS.
+	var queue: Array[Vector2i] = [start_cell]
+	var visited: Dictionary = {start_cell: true}
+	var previous: Dictionary = {}
+	var distance: Dictionary = {start_cell: 0}
+
+	# Exploración de la cuadrícula.
+	while not queue.is_empty():
+
+		var current: Vector2i = queue.pop_front()
+
+		if current == target_cell:
+			break
+
+		for direction in directions:
+
+			var neighbor: Vector2i = current + direction
+
+			if not is_inside_board(neighbor):
+				continue
+
+			if visited.has(neighbor):
+				continue
+
+			var next_distance: int = distance[current] + 1
+
+			if next_distance > max_steps:
+				continue
+
+			visited[neighbor] = true
+			previous[neighbor] = current
+			distance[neighbor] = next_distance
+
+			queue.append(neighbor)
+
+	# Si no encontramos el destino dentro del alcance.
+	if not visited.has(target_cell):
+		return path
+
+	# Reconstruimos la ruta desde el destino hasta el origen.
+	var current_cell: Vector2i = target_cell
+
+	while current_cell != start_cell:
+
+		path.push_front(current_cell)
+		current_cell = previous[current_cell]
+
+	return path
