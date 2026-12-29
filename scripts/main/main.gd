@@ -48,3 +48,11 @@ func _ready() -> void:
 		print("Jugador registrado y posicionado correctamente.")
 	else:
 		push_error("Error al recuperar al jugador.")
+
+	# Escucha las selecciones realizadas en el tablero.
+	battlefield.cell_selected.connect(_on_cell_selected)
+	
+	# Recibe la casilla seleccionada por el jugador.
+func _on_cell_selected(cell: Vector2i) -> void:
+
+	print("Casilla seleccionada: ", cell)
