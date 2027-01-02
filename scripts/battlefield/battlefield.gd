@@ -288,6 +288,13 @@ func find_path(
 
 	# Invierte la ruta si la búsqueda original iba en sentido contrario.
 	if reverse_path:
+
 		path.reverse()
+
+		# Elimina el origen original de la ruta.
+		path.remove_at(0)
+
+		# Incorpora el destino original.
+		path.append(target_cell)
 
 	return path
