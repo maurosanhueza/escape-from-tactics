@@ -26,12 +26,10 @@ func _ready() -> void:
 	character_manager.call("register_character", player)
 
 	# Convierte la casilla lógica en posición visual.
-	var screen_position: Vector2 = battlefield.call(
-		"cell_to_screen",
-		starting_cell
-	)
+	var screen_position: Vector2 = _get_player_position(starting_cell)
 
 	# Actualiza la posición lógica y visual del jugador.
+	
 	player.call(
 		"set_grid_position",
 		starting_cell,
@@ -75,7 +73,18 @@ func _on_cell_selected(cell: Vector2i) -> void:
 
 	for path_cell in path:
 		screen_positions.append(
-			battlefield.cell_to_screen(path_cell)
+			_get_player_position(path_cell)
 		)
 
 	player.move_along_path(screen_positions, path)
+	
+# Convierte una casilla del tablero a coordenadas locales del jugador.
+func _get_player_position(cell: Vector2i) -> Vector2:
+
+	var battlefield_position: Vector2 = battlefield.cell_to_screen(cell)
+
+	var global_position: Vector2 = battlefield.to_global(
+		battlefield_position
+	)
+
+	return player.get_parent().to_local(global_position)
