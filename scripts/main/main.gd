@@ -52,29 +52,35 @@ func _ready() -> void:
 	# Escucha las selecciones realizadas en el tablero.
 	battlefield.cell_selected.connect(_on_cell_selected)
 	
-	# Recibe la casilla seleccionada por el jugador.
+# Recibe la casilla seleccionada por el jugador.
 func _on_cell_selected(cell: Vector2i) -> void:
 
-	print("Casilla seleccionada: ", cell)
+	# No permite recibir órdenes durante el movimiento.
+	if player.is_moving:
+		return
 
-	# Obtiene la posición lógica actual del jugador.
-	var start_cell: Vector2i = player.get("grid_position")
+	# Obtiene la posición actual y el alcance del jugador.
+	var start_cell: Vector2i = player.grid_position
+	var max_steps: int = player.movement_range
 
-	# Obtiene el alcance configurado en el Inspector.
-	var max_steps: int = player.get("movement_range")
-
-	# Calcula la ruta más corta hasta el destino.
-	var path: Array = battlefield.call(
-		"find_path",
+	# Calcula la ruta.
+	var path: Array[Vector2i] = battlefield.find_path(
 		start_cell,
 		cell,
 		max_steps
 	)
 
-	# Informa el resultado de la búsqueda.
 	if path.is_empty():
 		print("No existe una ruta válida hasta: ", cell)
-	else:
-		print("Ruta encontrada: ", path)
-		print("Casillas a recorrer: ", path.size())
-		print("Alcance disponible: ", max_steps)
+		return
+
+	# Convierte la ruta lógica en posiciones visuales.
+	var screen_positions: Array[Vector2] = []
+
+	for path_cell in path:
+		screen_positions.append(
+			battlefield.cell_to_screen(path_cell)
+		)
+
+	# Ejecuta el movimiento.
+	player.move_along_path(screen_positions, cell)

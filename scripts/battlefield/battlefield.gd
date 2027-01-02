@@ -192,6 +192,9 @@ func _draw() -> void:
 				)
 # Calcula la ruta más corta entre dos casillas.
 # Devuelve las casillas que debe recorrer, sin incluir el origen.
+
+# Calcula la ruta más corta entre dos casillas.
+# Utiliza un sentido canónico para garantizar rutas simétricas.
 func find_path(
 	start_cell: Vector2i,
 	target_cell: Vector2i,
@@ -210,6 +213,24 @@ func find_path(
 	if start_cell == target_cell:
 		return path
 
+	# Define un orden único para los extremos.
+	# Primero compara X y después Y.
+	var reverse_path: bool = (
+		start_cell.x > target_cell.x
+		or (
+			start_cell.x == target_cell.x
+			and start_cell.y > target_cell.y
+		)
+	)
+
+	var search_start: Vector2i = start_cell
+	var search_target: Vector2i = target_cell
+
+	# Siempre buscamos desde el extremo menor al mayor.
+	if reverse_path:
+		search_start = target_cell
+		search_target = start_cell
+
 	# Direcciones permitidas: cuatro movimientos ortogonales.
 	var directions: Array[Vector2i] = [
 		Vector2i(1, 0),
@@ -219,17 +240,17 @@ func find_path(
 	]
 
 	# Estructuras utilizadas por BFS.
-	var queue: Array[Vector2i] = [start_cell]
-	var visited: Dictionary = {start_cell: true}
+	var queue: Array[Vector2i] = [search_start]
+	var visited: Dictionary = {search_start: true}
 	var previous: Dictionary = {}
-	var distance: Dictionary = {start_cell: 0}
+	var distance: Dictionary = {search_start: 0}
 
 	# Exploración de la cuadrícula.
 	while not queue.is_empty():
 
 		var current: Vector2i = queue.pop_front()
 
-		if current == target_cell:
+		if current == search_target:
 			break
 
 		for direction in directions:
@@ -253,16 +274,20 @@ func find_path(
 
 			queue.append(neighbor)
 
-	# Si no encontramos el destino dentro del alcance.
-	if not visited.has(target_cell):
+	# Comprueba si se encontró el destino.
+	if not visited.has(search_target):
 		return path
 
-	# Reconstruimos la ruta desde el destino hasta el origen.
-	var current_cell: Vector2i = target_cell
+	# Reconstruye la ruta.
+	var current_cell: Vector2i = search_target
 
-	while current_cell != start_cell:
+	while current_cell != search_start:
 
 		path.push_front(current_cell)
 		current_cell = previous[current_cell]
+
+	# Invierte la ruta si la búsqueda original iba en sentido contrario.
+	if reverse_path:
+		path.reverse()
 
 	return path
