@@ -17,6 +17,11 @@ const TILE_HEIGHT: float = 32.0
 const TILE_COLOR := Color("#45566b")
 const BORDER_COLOR := Color("#8293a8")
 const SELECTED_COLOR := Color("#ffcc33")
+const INFECTION_COLOR := Color("#a8324a")
+const INFECTION_COLUMNS_PER_TURN: int = 1
+
+# La infección avanza desde el borde izquierdo hacia la derecha.
+var infected_column_count: int = 0
 
 # Casilla seleccionada.
 # (-1, -1) significa que todavía no hay selección.
@@ -101,6 +106,23 @@ func is_inside_board(cell: Vector2i) -> bool:
 	)
 
 
+# Las columnas infectadas dejan de ser transitables y seguras.
+func is_cell_infected(cell: Vector2i) -> bool:
+
+	return is_inside_board(cell) and cell.x < infected_column_count
+
+
+func advance_infection() -> void:
+	if infected_column_count >= BOARD_WIDTH:
+		return
+
+	infected_column_count = min(
+		infected_column_count + INFECTION_COLUMNS_PER_TURN,
+		BOARD_WIDTH
+	)
+	queue_redraw()
+
+
 # Comprueba si una posición está dentro del rombo.
 func is_inside_diamond(click_position: Vector2, cell: Vector2i) -> bool:
 
@@ -174,6 +196,9 @@ func _draw() -> void:
 			# Dibujamos el interior de la casilla.
 			draw_colored_polygon(points, TILE_COLOR)
 
+			if is_cell_infected(cell):
+				draw_colored_polygon(points, INFECTION_COLOR)
+
 			# Construimos el contorno cerrado del rombo.
 			var outline := PackedVector2Array([
 				points[0],
@@ -208,13 +233,18 @@ func can_traverse_cell(cell: Vector2i, moving_character: Node2D) -> bool:
 	var occupant: Node2D = character_manager.call("get_character_at_cell", cell)
 
 	if occupant == null or occupant == moving_character:
-		return true
+		return occupant == moving_character or not is_cell_infected(cell)
+
+	if is_cell_infected(cell):
+		return false
 
 	return str(occupant.get("faction")) == str(moving_character.get("faction"))
 
 
 # Una ruta no puede terminar en una casilla ocupada, ni siquiera por un aliado.
 func can_end_movement(cell: Vector2i) -> bool:
+	if is_cell_infected(cell):
+		return false
 
 	if character_manager == null:
 		return true

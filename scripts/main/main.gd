@@ -10,6 +10,7 @@ extends Node2D
 @onready var character_manager: Node = $CharacterManager
 # Referencia al tablero.
 @onready var battlefield: Node2D = $Battlefield
+@onready var turn_manager: Node = $TurnManager
 
 
 # ==================================================
@@ -51,6 +52,8 @@ func _ready() -> void:
 
 	# Escucha las selecciones realizadas en el tablero.
 	battlefield.cell_selected.connect(_on_cell_selected)
+	player.connect("movement_finished", _on_player_movement_finished)
+	turn_manager.connect("turn_advanced", _on_turn_advanced)
 	
 # Recibe la casilla seleccionada por el jugador.
 func _on_cell_selected(cell: Vector2i) -> void:
@@ -75,6 +78,15 @@ func _on_cell_selected(cell: Vector2i) -> void:
 		)
 
 	player.move_along_path(screen_positions, path)
+
+
+func _on_player_movement_finished() -> void:
+	turn_manager.call("complete_player_turn")
+
+
+func _on_turn_advanced(turn_number: int) -> void:
+	battlefield.call("advance_infection")
+	print("Turno ", turn_number, ": la infección avanzó.")
 	
 # Convierte una casilla del tablero a coordenadas locales del jugador.
 func _get_player_position(cell: Vector2i) -> Vector2:

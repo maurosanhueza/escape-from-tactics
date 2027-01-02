@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cv0it1441pwwm" path="res://scripts/main/main.gd" id="1_l3cfh"]
 [ext_resource type="PackedScene" uid="uid://dmq36evnfcnjt" path="res://scenes/characters/player.tscn" id="2_k2fmo"]
 [ext_resource type="PackedScene" uid="uid://budulvxsxviim" path="res://scenes/characters/character_manager.tscn" id="3_k2fmo"]
+[ext_resource type="Script" path="res://scripts/main/turn_manager.gd" id="4_turn_manager"]
 
 [node name="Main" type="Node2D" unique_id=714969730]
 script = ExtResource("1_l3cfh")
@@ -13,3 +14,6 @@ script = ExtResource("1_l3cfh")
 [node name="Player" parent="." unique_id=1579750604 instance=ExtResource("2_k2fmo")]
 
 [node name="CharacterManager" parent="." unique_id=511093457 instance=ExtResource("3_k2fmo")]
+
+[node name="TurnManager" type="Node" parent="."]
+script = ExtResource("4_turn_manager")

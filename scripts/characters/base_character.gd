@@ -1,6 +1,8 @@
 
 extends Node2D
 
+signal movement_finished
+
 # ==================================================
 # IDENTIDAD DEL PERSONAJE
 # ==================================================
@@ -100,6 +102,7 @@ func move_along_path(
 		grid_position = path_cells[i]
 
 	is_moving = false
+	movement_finished.emit()
 # ==================================================
 # ESTADO
 # ==================================================
