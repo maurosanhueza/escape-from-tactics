@@ -18,6 +18,7 @@ extends Node2D
 
 
 func _ready() -> void:
+	print("EscapeFromTactics iniciado correctamente.")
 
 	# Define la casilla inicial del jugador.
 	var starting_cell: Vector2i = Vector2i(0, 0)
@@ -57,13 +58,9 @@ func _on_cell_selected(cell: Vector2i) -> void:
 	if player.is_moving:
 		return
 
-	var start_cell: Vector2i = player.grid_position
-	var max_steps: int = player.movement_range
-
 	var path: Array[Vector2i] = battlefield.find_path(
-		start_cell,
-		cell,
-		max_steps
+		player,
+		cell
 	)
 
 	if path.is_empty():

@@ -198,31 +198,61 @@ func _draw() -> void:
 					SELECTED_COLOR,
 					3.0
 				)
-# Calcula la ruta más corta entre dos casillas.
-# Devuelve las casillas que debe recorrer, sin incluir el origen.
+# Indica si un personaje puede atravesar una casilla.
+# Los aliados dejan pasar; los personajes enemigos bloquean el paso.
+func can_traverse_cell(cell: Vector2i, moving_character: Node2D) -> bool:
 
-# Calcula la ruta más corta entre dos casillas.
-# Utiliza un sentido canónico para garantizar rutas simétricas.
+	if character_manager == null:
+		return true
+
+	var occupant: Node2D = character_manager.call("get_character_at_cell", cell)
+
+	if occupant == null or occupant == moving_character:
+		return true
+
+	return str(occupant.get("faction")) == str(moving_character.get("faction"))
+
+
+# Una ruta no puede terminar en una casilla ocupada, ni siquiera por un aliado.
+func can_end_movement(cell: Vector2i) -> bool:
+
+	if character_manager == null:
+		return true
+
+	return character_manager.call("get_character_at_cell", cell) == null
+
+
+# Calcula la ruta más corta para el personaje indicado.
+# Devuelve las casillas recorridas, sin incluir el origen.
 func find_path(
-	start_cell: Vector2i,
-	target_cell: Vector2i,
-	max_steps: int
+	moving_character: Node2D,
+	target_cell: Vector2i
 ) -> Array[Vector2i]:
 
 	var path: Array[Vector2i] = []
 
-	# Validamos origen y destino.
-	if not is_inside_board(start_cell):
+	if not is_instance_valid(moving_character):
 		return path
 
-	if not is_inside_board(target_cell):
+	var start_value: Variant = moving_character.get("grid_position")
+	var movement_range_value: Variant = moving_character.get("movement_range")
+	if typeof(start_value) != TYPE_VECTOR2I or typeof(movement_range_value) != TYPE_INT:
+		return path
+
+	var start_cell: Vector2i = start_value
+	var max_steps: int = movement_range_value
+
+	if not is_inside_board(start_cell) or not is_inside_board(target_cell):
 		return path
 
 	if start_cell == target_cell:
 		return path
 
-	# Define un orden único para los extremos.
-	# Primero compara X y después Y.
+	if max_steps <= 0 or not can_end_movement(target_cell):
+		return path
+
+	# Usa siempre el mismo sentido para desempatar rutas equivalentes.
+	# La ocupación se sigue evaluando con moving_character, no con el extremo inicial.
 	var reverse_path: bool = (
 		start_cell.x > target_cell.x
 		or (
@@ -230,11 +260,8 @@ func find_path(
 			and start_cell.y > target_cell.y
 		)
 	)
-
 	var search_start: Vector2i = start_cell
 	var search_target: Vector2i = target_cell
-
-	# Siempre buscamos desde el extremo menor al mayor.
 	if reverse_path:
 		search_start = target_cell
 		search_target = start_cell
@@ -247,62 +274,47 @@ func find_path(
 		Vector2i(0, -1)
 	]
 
-	# Estructuras utilizadas por BFS.
+	# BFS con extremos canónicos para que el trayecto de regreso sea el inverso.
 	var queue: Array[Vector2i] = [search_start]
 	var visited: Dictionary = {search_start: true}
 	var previous: Dictionary = {}
 	var distance: Dictionary = {search_start: 0}
 
-	# Exploración de la cuadrícula.
 	while not queue.is_empty():
-
 		var current: Vector2i = queue.pop_front()
 
 		if current == search_target:
 			break
 
 		for direction in directions:
-
 			var neighbor: Vector2i = current + direction
 
 			if not is_inside_board(neighbor):
 				continue
 
-			if visited.has(neighbor):
+			if visited.has(neighbor) or not can_traverse_cell(neighbor, moving_character):
 				continue
 
 			var next_distance: int = distance[current] + 1
-
 			if next_distance > max_steps:
 				continue
 
 			visited[neighbor] = true
 			previous[neighbor] = current
 			distance[neighbor] = next_distance
-
 			queue.append(neighbor)
 
-	# Comprueba si se encontró el destino.
 	if not visited.has(search_target):
 		return path
 
-	# Reconstruye la ruta.
 	var current_cell: Vector2i = search_target
-
 	while current_cell != search_start:
-
 		path.push_front(current_cell)
 		current_cell = previous[current_cell]
 
-	# Invierte la ruta si la búsqueda original iba en sentido contrario.
 	if reverse_path:
-
 		path.reverse()
-
-		# Elimina el origen original de la ruta.
 		path.remove_at(0)
-
-		# Incorpora el destino original.
 		path.append(target_cell)
 
 	return path
