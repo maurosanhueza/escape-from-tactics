@@ -61,42 +61,43 @@ func set_grid_position(
 	position = screen_position
 	queue_redraw()
 
-# Desplaza al personaje por una secuencia de posiciones visuales.
+# Desplaza al personaje siguiendo una ruta de casillas.
 func move_along_path(
 	screen_positions: Array[Vector2],
-	target_cell: Vector2i
+	path_cells: Array[Vector2i]
 ) -> void:
 
-	# Evita iniciar otro movimiento simultáneamente.
 	if is_moving:
 		return
 
-	# No hay nada que recorrer.
 	if screen_positions.is_empty():
+		return
+
+	if screen_positions.size() != path_cells.size():
+		push_error("La ruta lógica y visual tienen tamaños diferentes.")
 		return
 
 	is_moving = true
 
-	# Crea una animación secuencial.
-	var movement_tween: Tween = create_tween()
+	# Avanza y confirma cada casilla individualmente.
+	for i in range(path_cells.size()):
 
-	# Recorre cada posición de la ruta.
-	for screen_position in screen_positions:
+		var movement_tween: Tween = create_tween()
 
 		movement_tween.tween_property(
 			self,
 			"position",
-			screen_position,
+			screen_positions[i],
 			0.20
 		)
 
-	# Espera hasta que termine toda la animación.
-	await movement_tween.finished
+		await movement_tween.finished
 
-	# Actualiza la posición lógica al finalizar.
-	grid_position = target_cell
+		# Sincroniza la posición visual y lógica.
+		position = screen_positions[i]
+		grid_position = path_cells[i]
+
 	is_moving = false
-
 # ==================================================
 # ESTADO
 # ==================================================
