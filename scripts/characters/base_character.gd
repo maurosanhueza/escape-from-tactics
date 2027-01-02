@@ -32,6 +32,9 @@ var is_alive: bool = true
 @export_range(1, 20, 1)
 var movement_range: int = 3
 
+# Indica si el personaje está realizando un movimiento.
+var is_moving: bool = false
+
 
 # ==================================================
 # REPRESENTACIÓN VISUAL
@@ -58,6 +61,41 @@ func set_grid_position(
 	position = screen_position
 	queue_redraw()
 
+# Desplaza al personaje por una secuencia de posiciones visuales.
+func move_along_path(
+	screen_positions: Array[Vector2],
+	target_cell: Vector2i
+) -> void:
+
+	# Evita iniciar otro movimiento simultáneamente.
+	if is_moving:
+		return
+
+	# No hay nada que recorrer.
+	if screen_positions.is_empty():
+		return
+
+	is_moving = true
+
+	# Crea una animación secuencial.
+	var movement_tween: Tween = create_tween()
+
+	# Recorre cada posición de la ruta.
+	for screen_position in screen_positions:
+
+		movement_tween.tween_property(
+			self,
+			"position",
+			screen_position,
+			0.20
+		)
+
+	# Espera hasta que termine toda la animación.
+	await movement_tween.finished
+
+	# Actualiza la posición lógica al finalizar.
+	grid_position = target_cell
+	is_moving = false
 
 # ==================================================
 # ESTADO
