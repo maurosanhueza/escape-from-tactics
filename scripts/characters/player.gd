@@ -8,6 +8,8 @@ extends "res://scripts/characters/base_character.gd"
 # ==================================================
 
 func _ready() -> void:
+	
+	faction = "heroes"
 
 	# Identificador de esta instancia.
 	character_id = "player_01"

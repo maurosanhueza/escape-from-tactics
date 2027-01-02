@@ -11,6 +11,8 @@ var character_id: String = ""
 # Tipo de personaje: player, enemy, ally o npc.
 var character_type: String = "undefined"
 
+# Bando al que pertenece el personaje.
+var faction: String = "neutral"
 
 # ==================================================
 # ESTADO DEL PERSONAJE
