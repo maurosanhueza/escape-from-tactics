@@ -22,6 +22,14 @@ const SELECTED_COLOR := Color("#ffcc33")
 # (-1, -1) significa que todavía no hay selección.
 var selected_cell: Vector2i = Vector2i(-1, -1)
 
+# Registro de personajes para consultar la ocupación del tablero.
+var character_manager: Node = null
+
+# Recibe el registro de personajes desde Main.
+func set_character_manager(manager: Node) -> void:
+
+	character_manager = manager
+
 # Notifica a otros componentes cuando se selecciona una casilla.
 signal cell_selected(cell: Vector2i)
 

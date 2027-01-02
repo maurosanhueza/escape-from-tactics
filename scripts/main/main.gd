@@ -24,6 +24,7 @@ func _ready() -> void:
 
 	# Registra al jugador.
 	character_manager.call("register_character", player)
+	battlefield.set_character_manager(character_manager)
 
 	# Convierte la casilla lógica en posición visual.
 	var screen_position: Vector2 = _get_player_position(starting_cell)
